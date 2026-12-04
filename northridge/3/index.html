@@ -105,7 +105,7 @@ body.fs button{padding:12px 12px;font-size:16px}
     <button class="rec" id="btnStop">■ Stop recording</button>
   </div>
   <div class="hide" id="endBox">
-    <div class="clips"><button class="ghost" id="playA">Clip 1</button><button class="ghost on" id="playB">Clip 2</button></div>
+    <div class="clips"><button class="ghost on" id="playA">Shot 1 · Tee shot</button><button class="ghost" id="playB">Shot 2 · On the green</button></div>
     <div class="btns">
       <button class="buy" id="btnBuy">Buy this video · $5</button>
       <button class="ghost" id="btnAgain">Record new shot</button>
@@ -113,7 +113,7 @@ body.fs button{padding:12px 12px;font-size:16px}
   </div>
 </div>
 </div>
-<p class="note">Demo of the Green Time experience at North Ridge Country Club, hole 3. The Green Cam view (high, behind the green, looking back down the fairway) was rebuilt from North Ridge's own hole 3 drone flyover (filmed by Steady Motion): real frames reprojected to the reverse angle. The far tree line and sky are real flyover frames too, but not the exact trees behind the tee. No golfers in this mock-up. No app, no login, and no real charge in this demo.</p>
+<p class="note">Demo of the Green Time experience at North Ridge Country Club, hole 3. The Green Cam view (high, behind the green, looking back down the fairway) was rebuilt from North Ridge's own hole 3 drone flyover (filmed by Steady Motion): real frames reprojected to the reverse angle. The far tree line and sky are real flyover frames too, but not the exact trees behind the tee. The golfer is real stock footage (Pexels, adult golfer) scaled to the tee; the ball tracer is a drawn overlay like broadcast shot tracing. No app, no login, and no real charge in this demo.</p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -148,7 +148,7 @@ body.fs button{padding:12px 12px;font-size:16px}
   function stopRec(auto){if(state!=='rec'&&state!=='paused')return;var k=next;saved[k]=true;v.pause();stage.classList.remove('is-paused');setPill(false);flashSaved();
     if(k==='A'){next='B';setTimeout(function(){goIdle((auto?'Recording ended. ':'')+'Shot 1 saved ✓  Ready for the next shot — tap Start recording.')},900);}
     else {next='A';state='end';setTimeout(showEnd,900);} }
-  function showEnd(){state='end';$('liveTxt').textContent='REPLAY';$('livePill').classList.remove('live');show('btnStart',false);show('recRow',false);show('endBox',true);viewClip('B');
+  function showEnd(){state='end';$('liveTxt').textContent='REPLAY';$('livePill').classList.remove('live');show('btnStart',false);show('recRow',false);show('endBox',true);viewClip('A');
     $('status').textContent='Your clips are saved. Watch the replay below.';}
   function viewClip(k){curEndView=k;$('playA').classList.toggle('on',k==='A');$('playB').classList.toggle('on',k==='B');$('playA').disabled=!saved.A;$('playB').disabled=!saved.B;
     setSrc(CLIPS[k].src,{loop:false,controls:true,poster:k==='A'?'../../nr3/clipA-end.jpg':'../../nr3/clipB-end.jpg'});}
